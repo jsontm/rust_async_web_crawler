@@ -1,14 +1,15 @@
 [package]
 name = "crawler"
 version = "0.1.0"
-edition = "2018"
-
-# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+edition.workspace = true
 
 [dependencies]
-tokio = { version = "1.15.0", features = ["full"] }
-reqwest = { version = "0.11", features = ["blocking"] }
-scraper = "0.12"
-url = "2.2"
-tracing = "0.1.29"
-tracing-subscriber = { version = "0.3.3", features = ["env-filter"] }
+reqwest.workspace = true
+scraper.workspace = true
+tokio = { workspace = true, features = ["macros", "rt-multi-thread", "sync", "time"] }
+tracing.workspace = true
+tracing-subscriber.workspace = true
+url.workspace = true
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["io-util", "net"] }
